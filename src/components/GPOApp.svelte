@@ -140,7 +140,7 @@
     if (step === 1) return !!character.avatarName.trim();
     if (step === 2) return !!character.className;
     if (step === 3) return !!character.lineage;
-    if (step === 4) return !!character.weapon && remainingGold >= 0;
+    if (step === 4) return !!character.weapon;
     if (step === 5) return goldRolled && remainingGold >= 0 && slotsUsed <= maxSlots;
     return true;
   }
@@ -265,7 +265,7 @@
           {#if !goldRolled}
             <button class="primary-button" type="button" on:click={rollGold}>Tirar {character.className === 'Mercader' ? '3d20' : '2d20'} de oro</button>
           {:else}
-            <div class="gold-result"><span>{character.goldDice.join(' + ')}</span><strong>{startingGold} oro</strong><button type="button" class="text-button" on:click={rollGold}>Volver a tirar</button></div>
+            <div class="gold-result"><span>{character.goldDice.join(' + ')}</span><strong>{startingGold} oro</strong></div>
             <div class="shop-heading"><h3>Equipo disponible</h3><strong>{remainingGold} oro restante</strong></div>
             <p class="muted">El arma elegida ya está incluida en el coste. Cada objeto ocupa un espacio. Solo puedes equipar una armadura.</p>
             <div class="shop-list">
