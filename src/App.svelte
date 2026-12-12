@@ -3,7 +3,6 @@
   import OBR from '@owlbear-rodeo/sdk';
   import GPOApp from './components/GPOApp.svelte';
   import SceneClockControls from './components/SceneClockControls.svelte';
-  import * as OBRHelper from './services/OBRHelper';
   import { setupSceneClocks } from './modules/scene-clocks';
 
   const params = new URLSearchParams(window.location.search);
@@ -15,7 +14,6 @@
 
     if (!OBR.isAvailable) return;
 
-    OBRHelper.init();
     setupSceneClocks();
 
     let openingFullScreen = false;
