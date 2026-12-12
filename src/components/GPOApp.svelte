@@ -124,7 +124,7 @@
   $: armorBonus = armor?.name === 'Armadura ligera' ? 2 : armor?.name === 'Armadura media' ? 4 : armor?.name === 'Armadura pesada' ? 6 : 0;
   $: maxHp = (classInfo?.hp || 0) + armorBonus;
   $: attackStat = classInfo?.attack === 'Sabiduría' ? finalStats.Sabiduría : classInfo?.attack === 'Presencia' ? finalStats.Presencia : finalStats.Vigor;
-  $: lineageAttackBonus = character.lineage === 'Elfos' && character.weapon === 'Arco' ? 1 : character.lineage === 'Elemantis' && character.className === 'Mago' ? 1 : 0;
+  $: lineageAttackBonus = character.lineage === 'Elfos' && character.weapon === 'Arco' ? 1 : 0;
   $: attackBonus = attackStat + (weaponInfo?.bonus || 0) + lineageAttackBonus;
   $: totalCost = (weaponInfo?.cost || 0) + character.purchases.reduce((sum: number, item: Item) => sum + item.cost, 0);
   $: startingGold = character.goldDice.reduce((sum: number, die: number) => sum + die, 0);
@@ -277,6 +277,7 @@
           </div>
           {#if weaponInfo}<div class="details-box"><strong>Bonificador calculado del ataque: +{attackBonus}</strong>
             <p>{classInfo.attack} {attackStat >= 0 ? '+' : ''}{attackStat} + arma +{weaponInfo.bonus}{lineageAttackBonus ? ' + linaje +' + lineageAttackBonus : ''}.</p>
+            {#if character.lineage === 'Elemantis' && character.className === 'Mago'}<p>Con rasgos de conjuro arcano: +{attackBonus + 1}, incluye +1 de Naturaleza elemental.</p>{/if}
           </div>{/if}
         </section>
       {:else if step === 5}
@@ -366,7 +367,7 @@
         <div class="two-column">
           <section class="inner-panel"><h3>Linaje · {lineageInfo?.trait}</h3><p>{lineageInfo?.description}</p><small>Bonificación aplicada: +1 {statBonus}</small></section>
           <section class="inner-panel"><h3>Arma equipada</h3><p><b>{character.weapon}</b> · +{weaponInfo?.bonus} al ataque</p><p>{weaponInfo?.range}</p>
-            <div class="calculation"><span>Bonificador total de ataque</span><strong>+{attackBonus}</strong><small>{attackStat} + arma {weaponInfo?.bonus} + linaje {lineageAttackBonus}</small></div>
+            <div class="calculation"><span>Bonificador total de ataque</span><strong>+{attackBonus}</strong><small>{attackStat} + arma {weaponInfo?.bonus} + linaje {lineageAttackBonus}</small>{#if character.lineage === 'Elemantis' && character.className === 'Mago'}<small>Con rasgos de conjuro arcano: +{attackBonus + 1} (incluye +1 de Naturaleza elemental).</small>{/if}</div>
           </section>
         </div>
 
