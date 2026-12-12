@@ -86,6 +86,7 @@
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
+        step = Number.isInteger(parsed.wizardStep) ? Math.max(0, Math.min(6, parsed.wizardStep)) : 0;
         character = { ...blank(), ...parsed, player: { ...blank().player, ...(parsed.player || {}) } };
         if (character.created) step = 7;
         goldRolled = character.goldDice.length > 0;
@@ -118,7 +119,7 @@
   $: memoriesLeft = character.player.memories.filter((memory: Memory) => !memory.lost).length;
   $: progress = Math.round(((step + 1) / 7) * 100);
 
-  function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(character)); }
+  function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...character, wizardStep: step })); }
   function rollGold() {
     const count = character.className === 'Mercader' ? 3 : 2;
     character.goldDice = Array.from({ length: count }, () => Math.floor(Math.random() * 20) + 1);
@@ -146,7 +147,7 @@
   }
   function next() {
     if (!canContinue()) return;
-    if (step < 6) step += 1;
+    if (step < 6) { step += 1; persist(); }
     else {
       character.created = true;
       character.currentHp = maxHp;
@@ -154,7 +155,7 @@
       step = 7;
     }
   }
-  function previous() { if (step > 0 && step < 7) step -= 1; }
+  function previous() { if (step > 0 && step < 7) { step -= 1; persist(); } }
   function resetCharacter() {
     if (!confirm('¿Eliminar la ficha guardada y comenzar una nueva creación?')) return;
     character = blank(); step = 0; goldRolled = false; localStorage.removeItem(STORAGE_KEY);
@@ -188,12 +189,12 @@
           <div class="section-index">01 · PLAYER</div>
           <h2>Identidad del jugador</h2>
           <p>Estos datos pertenecen a la persona real conectada al juego, no al Avatar.</p>
-          <label>Nombre real<input bind:value={character.player.realName} placeholder="Nombre de la persona" /></label>
-          <label>Descripción de la persona<textarea bind:value={character.player.description} rows="3" placeholder="Describe a la persona real."></textarea></label>
+          <label>Nombre real<input bind:value={character.player.realName} on:input={persist} placeholder="Nombre de la persona" /></label>
+          <label>Descripción de la persona<textarea bind:value={character.player.description} on:input={persist} rows="3" placeholder="Describe a la persona real."></textarea></label>
           <h3>Sus cuatro recuerdos</h3>
           <p class="muted">Cada recuerdo puede ser una frase. Cuando el Avatar muera, se perderá uno de estos recuerdos.</p>
           {#each character.player.memories as memory, index}
-            <label>Recuerdo {index + 1}<textarea bind:value={memory.text} rows="2" placeholder="¿Qué recuerda esta persona?"></textarea></label>
+            <label>Recuerdo {index + 1}<textarea bind:value={memory.text} on:input={persist} rows="2" placeholder="¿Qué recuerda esta persona?"></textarea></label>
           {/each}
         </section>
       {:else if step === 1}
@@ -201,7 +202,7 @@
           <div class="section-index">02 · AVATAR</div>
           <h2>Nombre del Avatar</h2>
           <p>Este es el nombre que tendrá tu personaje dentro de Gaia Prison.</p>
-          <label>Nombre del Avatar<input bind:value={character.avatarName} placeholder="Nombre del personaje" /></label>
+          <label>Nombre del Avatar<input bind:value={character.avatarName} on:input={persist} placeholder="Nombre del personaje" /></label>
         </section>
       {:else if step === 2}
         <section class="step-card">
