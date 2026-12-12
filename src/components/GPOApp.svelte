@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import OBR from '@owlbear-rodeo/sdk';
+  const OBR_CHARACTER_KEY = 'com.heunithen.dummy-gpo/character';
 
   type Memory = { text: string; lost: boolean };
   type Item = { name: string; cost: number; description: string; kind: 'armor' | 'consumable' };
@@ -81,17 +83,30 @@
   let step = 0;
   let goldRolled = false;
 
-  onMount(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        step = Number.isInteger(parsed.wizardStep) ? Math.max(0, Math.min(6, parsed.wizardStep)) : 0;
-        character = { ...blank(), ...parsed, player: { ...blank().player, ...(parsed.player || {}) } };
-        if (character.created) step = 7;
-        goldRolled = character.goldDice.length > 0;
-      }
-    } catch (error) { console.warn('No se pudo cargar la ficha local de GPO', error); }
+  onMount(async () => {
+    let loadedFromOwlbear = false;
+    if (OBR.isAvailable) {
+      try {
+        const metadata = await OBR.player.getMetadata();
+        const remote = metadata[OBR_CHARACTER_KEY] as any;
+        if (remote && typeof remote === 'object') {
+          character = { ...blank(), ...remote, player: { ...blank().player, ...(remote.player || {}) } };
+          loadedFromOwlbear = true;
+        }
+      } catch (error) { console.warn('No se pudo recuperar la ficha de Owlbear Rodeo', error); }
+    }
+    if (!loadedFromOwlbear) {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          character = { ...blank(), ...parsed, player: { ...blank().player, ...(parsed.player || {}) } };
+          step = Number.isInteger(parsed.wizardStep) ? Math.max(0, Math.min(6, parsed.wizardStep)) : 0;
+        }
+      } catch (error) { console.warn('No se pudo cargar la ficha local de GPO', error); }
+    }
+    if (character.created) step = 7;
+    goldRolled = character.goldDice.length > 0;
   });
 
   $: classInfo = CLASSES[character.className];
@@ -119,7 +134,13 @@
   $: memoriesLeft = character.player.memories.filter((memory: Memory) => !memory.lost).length;
   $: progress = Math.round(((step + 1) / 7) * 100);
 
-  function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...character, wizardStep: step })); }
+  function persist() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...character, wizardStep: step }));
+    if (OBR.isAvailable && character.created) {
+      OBR.player.setMetadata({ [OBR_CHARACTER_KEY]: JSON.parse(JSON.stringify(character)) })
+        .catch((error) => console.error('No se pudo sincronizar la ficha de Gaia Prison', error));
+    }
+  }
   function rollGold() {
     const count = character.className === 'Mercader' ? 3 : 2;
     character.goldDice = Array.from({ length: count }, () => Math.floor(Math.random() * 20) + 1);
