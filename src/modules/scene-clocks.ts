@@ -1,10 +1,10 @@
 import OBR, { buildLabel } from "@owlbear-rodeo/sdk";
 
-const ID = "com.heunithen.dummysheet-mimprov/scene-clock";
+const ID = "com.heunithen.dummy-gpo/scene-clock";
 const CLOCK_KEY = `${ID}/data`;
 const CLOCK_FLAG_KEY = `${ID}/enabled`;
-const LABEL_NAME = "MIMPROV · Reloj de conflicto";
-const ICON = "/icon.svg";
+const LABEL_NAME = "GPO · Reloj de conflicto";
+const ICON = `${import.meta.env.BASE_URL}icon.svg`;
 export const CLOCK_POPOVER_ID = `${ID}/controls`;
 
 export type ClockData = {
@@ -111,7 +111,7 @@ export function setupSceneClocks() {
       id: `${ID}/create`,
       icons: [{
         icon: ICON,
-        label: "Crear reloj MIMPROV (2 segmentos)",
+        label: "Crear reloj GPO (2 segmentos)",
         filter: { every: [characterFilter, noClockFilter] },
       }],
       onClick: async ({ items }) => {
@@ -141,7 +141,7 @@ export function setupSceneClocks() {
         if (!(await isNarrator()) || !items.length) return;
         await OBR.popover.open({
           id: CLOCK_POPOVER_ID,
-          url: `/dummy-sheet/?clockControls=1&tokenId=${encodeURIComponent(items[0].id)}&v=1.3.87`,
+          url: `${window.location.origin}${import.meta.env.BASE_URL}?clockControls=1&tokenId=${encodeURIComponent(items[0].id)}`,
           width: 290,
           height: 310,
           anchorElementId: elementId,
@@ -156,7 +156,7 @@ export function setupSceneClocks() {
       id: `${ID}/remove`,
       icons: [{
         icon: ICON,
-        label: "Eliminar reloj MIMPROV",
+        label: "Eliminar reloj GPO",
         filter: { every: [characterFilter, hasClockFilter] },
       }],
       onClick: async ({ items }) => {

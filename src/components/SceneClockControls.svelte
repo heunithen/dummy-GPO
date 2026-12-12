@@ -57,13 +57,13 @@
 </script>
 
 <svelte:head>
-  <title>Controles del reloj MIMPROV</title>
+  <title>Controles del reloj GPO</title>
 </svelte:head>
 
 <main class="clock-panel">
   <header>
     <div>
-      <span class="eyebrow">MIMPROV</span>
+      <span class="eyebrow">GAIA PRISON</span>
       <h1>Reloj de conflicto</h1>
     </div>
     <button class="close" aria-label="Cerrar controles" on:click={close}>×</button>
