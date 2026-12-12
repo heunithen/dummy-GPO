@@ -419,7 +419,6 @@
   .weapon-stats { color: #e2c184; white-space: nowrap; }
   .gold-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px; border: 1px solid #6b5835; border-radius: 8px; background: #30291e; }
   .gold-result strong { color: #e4c47e; font-size: 1.4rem; }
-  .text-button { border: 0; background: transparent; color: #d7bb83; cursor: pointer; }
   .shop-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .shop-heading h3 { margin-bottom: 0; }
   .shop-heading strong { color: #e4c47e; }
