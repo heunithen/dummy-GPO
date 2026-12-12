@@ -294,7 +294,7 @@
             <p>Arma: {character.weapon} · Ataque calculado: +{attackBonus}</p>
             <p>Rasgo de linaje: {lineageInfo?.trait}</p>
             <p>Rasgos de clase: {classInfo?.traits.map((trait) => trait[0]).join(' · ')}</p>
-            <p>Equipo: {character.purchases.map((item: Item) => item.name).join(' · ') || 'Solo arma'}</p>
+            <p>Equipo: {character.purchases.map((item) => item.name).join(' · ') || 'Solo arma'}</p>
           </div>
         </section>
       {/if}
