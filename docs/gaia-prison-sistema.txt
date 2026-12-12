@@ -1,0 +1,1466 @@
+GAIA'S PRISON
+SISTEMA DE JUEGO
+Documento de diseño — versión de prueba
+11 de diciembre de 2026
+
+ÍNDICE
+
+1. Concepto del sistema
+2. Características
+3. Puntos de vida y muerte
+4. Creación de personaje
+5. Progresión de niveles
+6. Sistema de tiradas
+7. Riesgo fuera de combate
+8. Movimiento y acciones
+9. Sistema de combate
+10. Enemigos y conflictos
+11. Recuperación
+12. Armas
+13. Objetos y equipo
+14. Magia
+15. Clases
+16. Linajes y rasgos
+17. Hoja de personaje
+18. Referencia rápida de clases
+19. Referencia rápida de linajes
+20. Puntos pendientes de revisión
+21. Resumen de reglas
+22. Personajes de ejemplo
+
+======================================================================
+1. CONCEPTO DEL SISTEMA
+======================================================================
+
+Gaia's Prison es un juego de rol de fantasía de cinco niveles, diseñado
+con un enfoque gamista.
+
+El sistema busca que cada personaje tenga una función reconocible y
+ventajas mecánicas concretas.
+
+Principios:
+- Reglas sencillas y fáciles de consultar.
+- Personajes diferenciados por clase y linaje.
+- Combates basados en ataques, PV y movimiento táctico.
+- Rasgos que modifican las capacidades de los personajes.
+- Sin clase de armadura.
+- Movimiento táctico en cuadrícula: hasta 5 cuadros por acción de movimiento.
+- Sin bonificador de competencia.
+- Sin listas independientes de hechizos.
+- Los rasgos y objetos no entregan bonificadores generales a las tiradas.
+- El sistema utiliza ventaja y desventaja.
+
+======================================================================
+2. CARACTERÍSTICAS
+======================================================================
+
+Todos los personajes tienen tres características:
+
+VIGOR
+Representa fuerza, destreza y constitución todas las tiradas fisicas tiran por vigor.
+
+SABIDURÍA
+Representa inteligencia y conocimiento, todas las tiradas mentales tiran por sabiduria.
+
+PRESENCIA
+Representa carisma, voluntad e influencia, todas las tiradas sociales o de fuerza de voluntad tiran por presencia.
+
+CARACTERÍSTICAS INICIALES POR CLASE
+
+Cada clase determina la distribución inicial de características.
+Todos los personajes comienzan con una característica en +3, otra
+en +2 y otra en +1.
+
+Espadachín: Vigor +3, Sabiduría +1, Presencia +2.
+Mago: Vigor +1, Sabiduría +3, Presencia +2.
+Arquero: Vigor +3, Sabiduría +2, Presencia +1.
+Mercader: Vigor +1, Sabiduría +2, Presencia +3.
+Ladrón: Vigor +3, Sabiduría +2, Presencia +1.
+Acólito: Vigor +1, Sabiduría +2, Presencia +3.
+
+El linaje añade +1 a una característica, según su rasgo de linaje.
+El aumento de los humanos puede asignarse a elección del jugador.
+
+No existe un límite máximo para las características. Pueden seguir
+aumentando durante toda la progresión del personaje.
+
+======================================================================
+3. PUNTOS DE VIDA Y MUERTE
+======================================================================
+
+Los PV representan la resistencia fisica y psicologica de los personajes y los monstruos.
+
+PV iniciales por clase:
+Espadachín: 10 PV.
+Mago: 6 PV.
+Arquero: 6 PV.
+Mercader: 8 PV.
+Ladrón: 8 PV.
+Acólito: 6 PV.
+
+Los PV máximos aumentan con la progresión de niveles, según las
+reglas de progresión.
+
+Cuando un personaje llega a 0 PV, muere y queda fuera del conflicto.
+La muerte no puede revertirse ni el personaje puede ser recuperado
+por curación durante ese conflicto. Tras morir, el personaje es
+teletransportado a una ciudad y pierde uno de sus recuerdos.
+
+RECUERDOS Y CONSECUENCIAS DE LA MUERTE
+
+Cada personaje comienza con cuatro recuerdos, que debe crear durante
+la creación del personaje.
+
+Cuando un personaje muere:
+- Pierde toda la experiencia acumulada desde que alcanzó su nivel
+  actual; conserva el nivel que ya había alcanzado.
+- Pierde uno de sus cuatro recuerdos.
+- Es teletransportado a una ciudad y queda fuera del conflicto.
+
+Cuando pierde sus cuatro recuerdos, el personaje se convierte en un
+NPC.
+
+La curación se realiza mediante los rasgos u objetos que permitan
+recuperar PV.
+
+======================================================================
+4. CREACIÓN DE PERSONAJE
+======================================================================
+
+1. Elegir una clase y aplicar su distribución inicial de características.
+2. Elegir un linaje y aplicar su +1 a característica.
+3. Recibir los PV iniciales correspondientes a la clase.
+4. Obtener el rasgo de linaje.
+5. Obtener los rasgos iniciales de clase indicados por la progresión de cada clase. El Mago, el Espadachín y el Mercader comienzan con tres rasgos de nivel 1; estas excepciones específicas prevalecen sobre la regla general.
+6. Elegir un arma permitida para la clase.
+7. Registrar el bonificador del arma y el equipo.
+8. Recibir el oro inicial: 2d20 monedas de oro. El Mercader recibe
+   3d20 monedas de oro. y pueden comprar equipo si quieren con ese dinero.
+
+======================================================================
+5. PROGRESIÓN DE NIVELES
+======================================================================
+
+EXPERIENCIA
+
+Los monstruos entregan experiencia según su categoría:
+- Monstruo fácil: 1 XP.
+- Monstruo medio: 2 XP.
+- Monstruo MVP: 3 XP.
+
+La experiencia de cada criatura se entrega cuando esta muere. Un personaje cuenta como participante si intentó atacarla, aunque haya fallado. Todos los participantes que sigan vivos cuando esa criatura sea derrotada reciben la cantidad completa de XP indicada; la experiencia no se divide. Un personaje que muera antes de que la criatura sea derrotada no recibe la XP correspondiente.
+
+XP necesarios para subir de nivel:
+- Nivel 1 a nivel 2: 5 XP.
+- Nivel 2 a nivel 3: 7 XP.
+- Nivel 3 a nivel 4: 9 XP.
+- Nivel 4 a nivel 5: 11 XP.
+
+Estos valores son provisionales. La experiencia necesaria se acumula
+desde el nivel actual. Al subir de nivel, cualquier XP sobrante se
+pierde y el contador comienza desde cero para el siguiente nivel.
+Cuando el personaje muere, pierde la experiencia acumulada desde que
+alcanzó ese nivel, pero conserva el nivel.
+
+PROGRESIÓN DE NIVELES
+
+El personaje tiene cinco niveles. Cada clase tiene su propia
+distribución de rasgos, detallada en la sección de progresión de clases.
+
+Al subir de nivel, el personaje aumenta normalmente +1 una
+característica y +1 sus PV máximos.
+
+En los niveles que no otorgan un rasgo de clase, el personaje obtiene
+un aumento adicional de +1 a una característica y +1 a sus PV
+máximos. En esos niveles aumenta, por tanto, +2 características y
++2 PV máximos.
+
+Los aumentos de características se asignan a elección del jugador.
+No existe un límite máximo para ninguna característica.
+
+======================================================================
+6. SISTEMA DE TIRADAS
+======================================================================
+
+Tirada básica:
+1d20 + característica
+
+La dificultad general es 15.
+
+Resultado de 15 o más: éxito.
+Resultado inferior a 15: fallo.
+
+Se utiliza la característica correspondiente a la acción:
+- Vigor: levantar, saltar, escalar o realizar una acción física.
+- Sabiduría: investigar, recordar conocimientos o comprender
+  información.
+- Presencia: convencer, negociar o influir en otros personajes.
+
+Los rasgos y objetos no se suman a la tirada como bonificadores
+generales. Sus beneficios funcionan mediante sus propios efectos.
+
+VENTAJA Y DESVENTAJA
+
+Con ventaja, se tiran 2d20 y se utiliza el resultado más alto.
+Con desventaja, se tiran 2d20 y se utiliza el resultado más bajo.
+
+La ventaja y la desventaja no se acumulan: tener varias fuentes de
+ventaja o desventaja no añade más dados. Se tiran siempre como máximo
+2d20 y se conserva el resultado correspondiente.
+
+Una fuente de ventaja y una de desventaja se anulan entre sí.
+
+Fuera de los conflictos, los resultados naturales de 1 y 20 no tienen
+excepciones especiales.
+
+======================================================================
+7. RIESGO FUERA DE COMBATE
+======================================================================
+
+Las acciones peligrosas tienen un valor de Riesgo determinado por el
+narrador.
+
+Riesgo bajo: 3.
+Riesgo medio: 5.
+Riesgo alto: 9.
+
+Procedimiento:
+1. El narrador establece el Riesgo.
+2. El jugador realiza la tirada correspondiente.
+3. Si alcanza 15, tiene éxito.
+4. Si no alcanza 15, falla y recibe daño igual al Riesgo.
+
+Ejemplo:
+Un personaje intenta escalar una pared peligrosa con Riesgo medio.
+Si falla, pierde 5 PV.
+
+Se utiliza en situaciones como investigar lugares peligrosos,
+escalar, escapar, forzar puertas o negociar bajo presión.
+
+======================================================================
+8. MOVIMIENTO Y ACCIONES
+======================================================================
+
+MOVIMIENTO
+
+Cada personaje puede desplazarse hasta 5 cuadros por cada acción de
+movimiento. En la cuadrícula, cada cuadro representa 5 pies.
+
+El movimiento diagonal cuesta lo mismo que el movimiento horizontal
+o vertical: cada casilla recorrida cuenta como 1 cuadro.
+
+DESPLAZAMIENTO FORZADO
+
+ La criatura no elige la dirección ni la distancia. Si una pared, un obstáculo sólido
+o una criatura ocupa el espacio que debería atravesar o alcanzar,
+el desplazamiento se detiene en la última casilla libre antes de ese
+obstáculo. La criatura no atraviesa espacios ocupados ni termina su
+movimiento en una casilla bloqueada. El desplazamiento forzado no
+provoca daño de reacción y no requiere desengancharse.
+
+ADYACENCIA
+
+Dos criaturas son adyacentes cuando sus casillas se tocan por un lado
+o por un vértice. Por tanto, las diagonales también cuentan como
+adyacencia.
+
+OBSTÁCULOS Y TERRENO
+
+
+
+Reglas de terreno y movimiento:
+- Una casilla bloqueada por una pared u obstáculo sólido no puede
+  atravesarse ni ocuparse.
+- El terreno difícil cuesta el doble de movimiento: cada cuadro
+  recorrido en ese terreno consume 2 cuadros de movimiento.
+- El movimiento diagonal mantiene su coste normal, salvo que el
+  terreno sea difícil.
+No se puede atravesar una casilla ocupada por otra criatura.
+
+
+ACCIONES POR TURNO
+
+Cada personaje dispone de dos acciones principales por turno. Puede
+utilizarlas para moverse o atacar, en cualquier combinación:
+- Moverse y atacar.
+- Atacar dos veces.
+- Moverse dos veces.
+
+Además, cada personaje dispone de una única acción menor por turno.
+La acción menor es independiente de las dos acciones principales:
+no las sustituye ni se convierte en una acción principal. Puede
+utilizarse, por ejemplo, para:
+- Utilizar un objeto que pueda activarse rápidamente.
+- Cambiar el arma equipada.
+- Entregar un objeto a un compañero que esté a su alcance.
+- Interactuar brevemente con un objeto o elemento del entorno.
+
+Las interacciones que requieran tiempo, esfuerzo o una resolución propia pueden consumir una acción principal. El narrador determina qué interacciones pueden resolverse como acción menor sin gastar una acción principal.
+
+ENGANCHE Y DESENGANCHE
+
+Cuando un personaje o monstruo está junto a un enemigo, queda
+enganchado con él.
+
+Para abandonar el contacto sin recibir daño de reacción, debe gastar
+una acción en desengancharse. Desengancharse es una acción
+independiente y no incluye movimiento.
+
+Si intenta moverse sin desengancharse, cada enemigo con el que esté
+enganchada puede aplicar su daño de reacción, pero solo uno puede
+hacerlo por ese desplazamiento. El daño de reacción es automático y
+se resuelve como la reacción del monstruo, utilizando el daño
+indicado en su perfil. Cada monstruo puede utilizar esta reacción
+una vez por ronda. Solo puede hacerlo si todavía tiene disponible
+su reacción y si su perfil indica que causa daño de reacción.
+
+Esta regla se aplica tanto a personajes como a monstruos.
+
+MOVIMIENTO ESPECIAL
+
+Un movimiento especial no elimina por sí mismo el enganche. Si el
+efecto permite desplazarse fuera del alcance de un enemigo sin
+recibir reacción, debe indicarlo expresamente o permitir un
+desplazamiento que, por sus propias reglas, evite el contacto.
+El teletransporte no provoca daño de reacción y no requiere
+desengancharse.
+
+======================================================================
+9. SISTEMA DE COMBATE
+======================================================================
+
+ORDEN DE ACTUACIÓN E INICIATIVA
+
+Los monstruos siempre actúan primero al comenzar cada ronda. Cuando hay varios monstruos, el narrador determina el orden en que actúan.
+
+Después de que hayan actuado todos los monstruos, actúan los
+personajes. La Iniciativa se utiliza únicamente para determinar el
+orden de actuación entre los personajes; no se utiliza para ordenar
+a los monstruos.
+
+La Iniciativa de cada personaje está determinada por su linaje. Cuanto mayor sea su valor, antes actúa.
+
+Felidios: 5.
+Elfos: 4.
+Anuros: 3.
+Humanos: 3.
+Ursaros: 2.
+Enanos: 2.
+Elemantis: 2.
+
+se lanza un d20 y suma la iniciativa, para determinar el orden. Los empates se resuelven relanzando 1d20 entre los que empataron o acordandolo en el grupo. El resultado más alto actúa primero. Si vuelve a haber empate, se repite la tirada.
+
+TIRADAS DE ATAQUE Y DAÑO
+
+Tirada de ataque:
+1d20 + característica + bonificador del arma.
+
+El daño de los ataques de los personajes se determina por el
+resultado final de la tirada:
+
+- 1 natural: el ataque falla y provoca la respuesta correspondiente
+  del monstruo.
+- 2 a 14: el ataque falla y provoca la respuesta correspondiente
+  del monstruo.
+- 15 a 19: el ataque causa 1 PV de daño.
+- 20 o más, sin ser un 20 natural: el ataque causa 2 PV de daño.
+- 20 natural: el ataque causa 3 PV de daño.
+
+Los bonificadores de daño concedidos por rasgos o linajes se suman
+al daño correspondiente de esta tabla. No modifican el resultado
+de la tirada salvo que el propio rasgo indique expresamente que
+modifica la tirada.
+
+Un 1 natural siempre falla, aunque el total de la tirada pudiera
+alcanzar un resultado superior. Un 20 natural siempre acierta y
+causa 3 PV de daño antes de aplicar bonificadores, resistencias o
+inmunidades.
+
+CONCENTRACIÓN Y DEFENSA
+
+Un personaje puede gastar una acción principal en concentrarse.
+Obtiene ventaja en su siguiente ataque. Recibir daño no elimina la
+concentración. La concentración termina al comienzo de su siguiente
+turno si no se ha utilizado antes.
+
+Un monstruo puede gastar una de sus acciones para adoptar una
+posición defensiva. Mientras esté defensivo, los ataques normales
+de los personajes contra él se realizan con desventaja. La posición
+defensiva dura hasta el comienzo del siguiente turno del monstruo.
+Para mantenerla, el monstruo debe gastar una acción para renovarla
+en cada uno de sus turnos.
+
+La concentración y la posición defensiva se resuelven mediante las
+reglas comunes de ventaja y desventaja. Si ambas afectan a una misma
+tirada, se anulan entre sí.
+
+CARACTERÍSTICA SEGÚN EL ATAQUE
+
+Cuerpo a cuerpo: Vigor.
+A distancia: Vigor.
+Magia arcana ofensiva: Sabiduría.
+Magia sagrada: Presencia.
+
+ALCANCE Y DISTANCIAS
+
+Las distancias se expresan en cuadros. Cada cuadro equivale a 5 pies.
+Cada arma o capacidad tiene un alcance máximo indicado en su
+descripción o en la tabla de alcances.
+
+Las armas a distancia tienen un rango típico y un rango máximo.
+Dentro del rango típico, el ataque se resuelve normalmente. Si el
+objetivo está más allá del rango típico, pero dentro del rango máximo,
+el ataque se realiza con desventaja. Más allá del rango máximo no se
+puede realizar el ataque.
+
+Los rasgos que indiquen expresamente que ignoran la distancia o el
+rango máximo funcionan como excepciones a esta regla. Ignorar la
+distancia no permite ignorar obstáculos ni la línea de visión, salvo
+que el rasgo lo indique expresamente. Cuando un rasgo modifica el
+rango de un arma, modifica ambos rangos en la proporción indicada.
+
+RESPUESTAS DE LOS MONSTRUOS
+
+Las respuestas de los monstruos se activan cuando un personaje falla
+un ataque y el resultado corresponde a una franja de respuesta de
+su perfil.
+
+Las respuestas no consumen acciones ni la reacción del monstruo. Se
+resuelven inmediatamente durante el turno del personaje cuyo ataque
+provocó la respuesta, bajo la dirección del narrador. Son efectos
+propios de los perfiles y se activan por fallar un ataque; no son el
+daño de reacción por abandonar el contacto sin desengancharse. Si un ataque afecta a
+varios monstruos, todos los monstruos afectados pueden ejecutar la
+respuesta que les corresponda, siempre que se cumplan sus condiciones.
+
+Cada perfil indica qué respuesta corresponde a cada resultado y
+qué objetivos puede afectar. Si la respuesta requiere un objetivo
+y no existe ningún objetivo válido, la respuesta se pierde y no
+produce efecto.
+
+Una respuesta puede consistir en uno o varios efectos, como daño,
+desplazamiento, movimiento del monstruo, recuperación de PV, una
+mejora temporal u otro efecto indicado en su perfil. Todos los efectos
+que aparezcan en la respuesta se aplican automáticamente, tal como
+están escritos, sin realizar tiradas adicionales. El monstruo puede
+aprovechar la respuesta para moverse sin desengancharse si así lo
+indica la descripción de esa respuesta.
+
+La respuesta no concede automáticamente un ataque: solo puede
+hacerlo si el perfil del monstruo describe ese efecto y se cumplen
+sus condiciones.
+
+LÍNEA DE VISIÓN Y COBERTURA
+
+Existe línea de visión cuando una criatura puede ver directamente
+al objetivo. Las paredes y los obstáculos sólidos bloquean la línea
+de visión. No se puede realizar un ataque que requiera ver al
+objetivo si no existe línea de visión.
+
+Se utilizan dos situaciones de cobertura:
+- A cubierto: el objetivo está parcialmente protegido por un
+  obstáculo o por otra criatura. Los ataques contra ese objetivo
+  se realizan con desventaja.
+- Al descubierto: no hay un obstáculo ni una criatura que le
+  proporcione cobertura.
+
+Una criatura situada en línea directa entre el atacante y el objetivo
+proporciona cobertura a la criatura que está detrás. Para determinar
+la línea directa en la cuadrícula, se traza una línea desde un
+segmento del borde de la casilla del atacante hasta el segmento
+contrario del borde de la casilla del objetivo, o desde un vértice
+hasta el vértice contrario. Si esa línea atraviesa una criatura u
+obstáculo que proporcione cobertura, el objetivo está a cubierto.
+La cobertura no convierte a una criatura en un objetivo imposible,
+pero impone desventaja al ataque.
+
+ATAQUES DE ÁREA
+
+Los ataques de área afectan a todas las criaturas que estén dentro
+del área indicada, sean aliadas o enemigas. Existe fuego amigo.
+Se realiza una sola tirada de ataque para toda el área; el resultado
+se aplica a todas las criaturas afectadas.
+
+La forma, tamaño, alcance y punto de origen del área se indican en
+el rasgo o ataque que la produce.
+
+Las criaturas y los obstáculos pueden proporcionar cobertura
+cuando se realiza un ataque en línea recta. La cobertura se aplica
+a las tiradas de ataque contra criaturas situadas detrás de otra
+criatura. Los efectos de área afectan a las criaturas dentro del
+área, incluidas las aliadas, salvo que la descripción del efecto
+indique otra cosa.
+
+TIPOS DE DAÑO
+
+Todo daño pertenece a uno de estos tres tipos:
+- Físico.
+- Mágico.
+- Psíquico.
+
+El tipo de daño identifica la naturaleza del ataque y permite aplicar
+las resistencias e inmunidades específicas de cada monstruo.
+
+RESISTENCIAS E INMUNIDADES
+
+Algunos monstruos tienen resistencia o inmunidad a uno o varios tipos
+de daño. Estas propiedades se indican en su perfil.
+
+- Inmunidad: el monstruo no recibe daño de ese tipo de ataque.
+- Resistencia: el monstruo recibe la mitad del daño de ese tipo,
+  redondeando hacia abajo, con un mínimo de 1 PV.
+
+Estas propiedades se aplican después de determinar el daño y sumar
+los bonificadores correspondientes.
+
+El bonificador del arma se suma a la tirada de ataque, no al daño.
+
+La lanza puede atacar a un objetivo situado a 2 cuadros. Atacar desde
+esa distancia no genera enganche con el objetivo, porque las casillas
+no son adyacentes. El enganche solo se produce cuando las casillas
+se tocan por un lado o por un vértice.
+Por defecto, las armas causan daño físico. Los rasgos y capacidades
+mágicas o psíquicas causan el tipo de daño que indique su descripción.
+Los ataques de los monstruos siguen la misma clasificación: son de
+daño físico salvo que su perfil o efecto indique daño mágico o
+psíquico. El perfil del monstruo debe especificar el tipo de daño de
+su daño de reacción.
+
+Ejemplo:
+Vigor +3 y arco +2:
+1d20 + 5.
+
+EFECTOS Y ESTADOS
+
+Los estados y efectos se aplican inmediatamente cuando un rasgo,
+ataque o respuesta los provoca. Cada estado se define en la descripción
+del monstruo, objeto o rasgo que lo causa; no existe una regla general
+que determine los efectos concretos de todos los estados. La descripción de cada efecto determina sus consecuencias y su duración.
+
+Si el efecto indica una duración o un momento de finalización, se
+utiliza esa indicación. Si no especifica duración, termina al
+comienzo del siguiente turno de la criatura afectada. Los efectos
+que deban resolverse al comienzo de ese turno, como el daño periódico,
+se aplican antes de que el estado o efecto termine.
+
+Un mismo estado no se acumula consigo mismo, salvo que su
+descripción indique expresamente lo contrario. Si vuelve a aplicarse,
+se mantiene el efecto más reciente y se reinicia su duración.
+
+Los efectos particulares de quemadura, congelación, invisibilidad,
+intoxicación, intangibilidad y otros estados se rigen por la
+descripción del rasgo, ataque o monstruo que los produce.
+
+PUNTOS DE VIDA TEMPORALES
+
+Los PV temporales no se acumulan. Si una criatura recibe nuevos PV
+temporales mientras conserva otros, utiliza la nueva cantidad solo
+si es mayor que la que ya tenía.
+
+Los PV temporales se consumen antes que los PV normales. Todo daño
+se resta primero de los PV temporales y el daño sobrante se resta
+de los PV normales.
+
+======================================================================
+10. ENEMIGOS Y CONFLICTOS
+======================================================================
+
+DISEÑO DE MONSTRUOS Y RESPUESTAS DE COMBATE
+
+Cada monstruo debe diseñarse con un perfil que indique:
+- Puntos de vida (PV).
+- Respuestas ante 1 natural, 2 a 10 y 11 a 14.
+- Alcance y condiciones, si puede atacar a distancia.
+- Daño de reacción.
+- Una habilidad automática propia.
+- Resistencias e inmunidades, si las tiene.
+
+TURNO DE LOS MONSTRUOS
+
+Los monstruos actúan antes que los personajes en cada ronda. Cada monstruo dispone de dos acciones por turno. Puede utilizar cada
+una para moverse, desengancharse o adoptar o renovar su posición
+defensiva. Los monstruos no realizan ataques durante su propio turno.
+
+Cuando un monstruo está afectado por Provoke, no puede utilizar sus
+acciones para moverse durante su siguiente turno. Puede emplearlas
+en otras acciones permitidas, como desengancharse o adoptar o renovar
+su posición defensiva.
+
+Los monstruos respetan las reglas de movimiento, las casillas
+ocupadas, el enganche y el desenganche igual que los personajes.
+
+RESPUESTAS
+
+Las respuestas a las tiradas fallidas se definen individualmente
+para cada monstruo. No consumen acciones y se resuelven
+inmediatamente durante el turno del personaje que provocó la
+respuesta, bajo la dirección del narrador.
+
+Pueden causar daño al personaje, potenciar al monstruo, permitirle
+realizar acciones beneficiosas, moverlo sin desengancharse o
+limitarse a hacer fallar el ataque. Si una respuesta necesita un
+objetivo y no hay ningún objetivo válido, se pierde.
+
+Las respuestas se organizan por intensidad:
+- 1 natural: mejor respuesta negativa del monstruo.
+- 2 a 10: respuesta negativa de intensidad alta.
+- 11 a 14: respuesta negativa de intensidad menor.
+
+No todos los monstruos tienen que responder de la misma manera ni
+ejecutar necesariamente un ataque. Sus respuestas deben respetar
+sus capacidades y estar especificadas en su perfil.
+
+HABILIDAD AUTOMÁTICA
+
+Cada monstruo tiene una única habilidad automática propia, descrita
+en su perfil.
+
+Si el monstruo no recibe daño durante una ronda, activa esa habilidad
+al comienzo de la siguiente ronda y realiza su efecto. La habilidad puede causar daño,
+recuperar PV o producir otro efecto, incluidos efectos de estado o
+incapacitación.
+
+Los efectos que un monstruo puede causar son específicos de ese
+monstruo y deben estar descritos en su propia habilidad o perfil.
+No existe una regla universal de efectos para todos los monstruos.
+
+EJEMPLOS DE MONSTRUOS
+
+Los siguientes perfiles son ejemplos provisionales para mostrar cómo
+se construyen los monstruos. Utilizan las respuestas a las tiradas de
+ataque, el daño de reacción y la habilidad automática descritos en
+esta sección.
+
+MONSTRUOS FÁCILES — 1 XP
+
+LOBO DE CENIZA
+PV: 4.
+Tipo de combate: cuerpo a cuerpo.
+- 1 natural: mordida que causa 2 PV de daño.
+- 2 a 10: mordida que causa 1 PV de daño.
+- 11 a 14: falla; retrocede 2 cuadros sin desengancharse.
+- Daño de reacción: 1 PV.
+- Habilidad automática: si termina una ronda sin recibir daño, aúlla
+  y obtiene +1 a su siguiente respuesta de ataque.
+
+SAQUEADOR GOBLIN
+PV: 4.
+Tipo de combate: cuerpo a cuerpo.
+- 1 natural: ataque sorpresa que causa 2 PV de daño y después se
+  mueve 2 cuadros.
+- 2 a 10: ataque con daga que causa 1 PV de daño.
+- 11 a 14: falla; roba un objeto pequeño que esté a su alcance o se
+  mueve 3 cuadros.
+- Daño de reacción: 1 PV.
+- Habilidad automática: si termina una ronda sin recibir daño, se
+  esconde y obtiene ventaja en su siguiente respuesta de ataque.
+
+ESPORADOR
+PV: 5.
+Tipo de combate: a distancia.
+Alcance: 4 cuadros.
+- 1 natural: nube de esporas que causa 2 PV de daño a los personajes
+  adyacentes.
+- 2 a 10: espora tóxica que causa 1 PV de daño a un objetivo dentro
+  del alcance.
+- 11 a 14: falla; libera una nube que dificulta la visión a su
+  alrededor.
+- Daño de reacción: 1 PV por contacto con sus esporas.
+- Habilidad automática: si termina una ronda sin recibir daño,
+  recupera 1 PV.
+
+MONSTRUOS MEDIOS — 2 XP
+
+GUARDIÁN DE CORTEZA
+PV: 8.
+Tipo de combate: cuerpo a cuerpo.
+Resistencia: daño mágico.
+- 1 natural: golpe de raíz que causa 3 PV de daño.
+- 2 a 10: golpe de rama que causa 2 PV de daño.
+- 11 a 14: falla; las raíces lo desplazan 2 cuadros sin desengancharse.
+- Daño de reacción: 2 PV.
+- Habilidad automática: si termina una ronda sin recibir daño,
+  recupera 2 PV.
+
+CABALLERO DESCOMPUESTO
+PV: 9.
+Tipo de combate: cuerpo a cuerpo.
+- 1 natural: tajo brutal que causa 3 PV de daño.
+- 2 a 10: golpe de espada que causa 2 PV de daño.
+- 11 a 14: falla; adopta una postura defensiva y reduce en 1 el
+  próximo daño que reciba.
+- Daño de reacción: 2 PV.
+- Habilidad automática: si termina una ronda sin recibir daño,
+  recupera 1 PV y se prepara para atacar.
+
+ESPECTRO ERRANTE
+PV: 7.
+Tipo de combate: a distancia.
+Alcance: 5 cuadros.
+Inmunidad: daño físico.
+- 1 natural: descarga espectral que causa 3 PV de daño mágico.
+- 2 a 10: proyectil espectral que causa 2 PV de daño mágico.
+- 11 a 14: falla; se desplaza 3 cuadros ignorando el enganche.
+- Daño de reacción: 1 PV de daño mágico.
+- Habilidad automática: si termina una ronda sin recibir daño,
+  se vuelve intangible hasta el comienzo de su siguiente turno.
+
+
+OGRO DE GUERRA
+PV: 12.
+Movimiento: 5 cuadros por acción.
+Tipo de combate: cuerpo a cuerpo.
+Daño de reacción: 2 PV de daño físico.
+Resistencias: ninguna.
+Inmunidades: ninguna.
+- 1 natural: si el personaje que falló el ataque está cerca, el ogro
+  lo golpea con su garrote y le causa 4 PV de daño físico. Si está
+  lejos, el ogro ruge en su dirección y el personaje queda asustado
+  durante todo el combate. Mientras esté asustado, realiza sus
+  tiradas con desventaja.
+- 2 a 10: el ogro golpea al personaje con su cuerpo, le causa 2 PV
+  de daño y lo desplaza 3 cuadros en cualquier dirección. Si no
+  puede desplazarse, recibe 1 PV de daño adicional.
+- 11 a 14: el ogro golpea por 1 PV de daño a un personaje que tenga
+  cerca y después retrocede 2 cuadros sin necesidad de desengancharse.
+- Habilidad automática: si termina una ronda sin recibir daño,
+  entra en furia al comienzo de la siguiente ronda. Mientras está
+  enfurecido, sus respuestas que causan daño infligen 1 PV adicional.
+  El efecto dura hasta el principio de su siguiente turno.
+
+MONSTRUOS MVP — 3 XP
+
+MINOTAURO CARMESÍ
+PV: 15.
+Tipo de combate: cuerpo a cuerpo.
+- 1 natural: embestida que causa 4 PV de daño y desplaza al objetivo
+  2 cuadros.
+- 2 a 10: golpe de hacha que causa 3 PV de daño.
+- 11 a 14: falla; embiste y se desplaza hasta 5 cuadros sin
+  desengancharse.
+- Daño de reacción: 3 PV.
+- Habilidad automática: si termina una ronda sin recibir daño,
+  entra en furia y sus siguientes ataques causan +1 PV de daño.
+
+DRAGÓN DEL VACÍO
+PV: 14.
+Tipo de combate: a distancia.
+Alcance: 8 cuadros.
+Resistencia: daño mágico.
+- 1 natural: aliento del vacío que causa 4 PV de daño mágico a todos
+  los personajes situados en una línea de 5 cuadros.
+- 2 a 10: proyectil de energía que causa 3 PV de daño a un objetivo.
+- 11 a 14: falla; vuela hasta 5 cuadros ignorando el enganche.
+- Daño de reacción: 2 PV con sus garras.
+- Habilidad automática: si termina una ronda sin recibir daño,
+  absorbe energía y obtiene 3 PV temporales.
+
+GÓLEM DEL NÚCLEO
+PV: 18.
+Tipo de combate: cuerpo a cuerpo y área.
+Resistencia: daño físico.
+- 1 natural: descarga del núcleo que causa 4 PV de daño mágico a
+  todos los personajes adyacentes.
+- 2 a 10: golpe sísmico que causa 3 PV de daño a un personaje
+  adyacente.
+- 11 a 14: falla; concentra energía y reduce en 1 el próximo daño
+  que reciba.
+- Daño de reacción: 3 PV.
+- Habilidad automática: si termina una ronda sin recibir daño,
+  libera una onda de energía que causa 2 PV de daño mágico a todos
+  los personajes.
+
+Estos perfiles son ejemplos de referencia y no establecen que todos
+los monstruos deban compartir sus ataques, efectos o capacidades.
+
+======================================================================
+11. RECUPERACIÓN
+======================================================================
+
+DESCANSO CORTO
+
+Dura 1 hora.
+
+El personaje tira 3d6 y recupera una cantidad de PV igual al resultado más alto de los tres dados, sin superar sus PV máximos.
+
+Al terminar un descanso corto, recupera los usos de todos los rasgos
+que tengan un límite de uso por descanso corto.
+
+DESCANSO LARGO
+
+Dura 4 horas.
+
+El personaje recupera todos sus PV y todos los usos de sus rasgos,
+sin importar el nivel en que los obtuvo.
+
+Los descansos pueden realizarse en cualquier lugar fuera de un
+conflicto. No es posible descansar durante un conflicto.
+
+======================================================================
+12. ARMAS
+======================================================================
+
+LISTA DE ARMAS Y ALCANCES
+
+Los alcances se expresan en cuadros de 5 pies. Para las armas a
+distancia, los ataques dentro del rango típico se realizan normalmente;
+entre el rango típico y el máximo se realizan con desventaja. Más allá
+del rango máximo no se puede atacar.
+
+Espada: cuerpo a cuerpo, alcance 1 cuadro, bonificador +1.
+Hacha: cuerpo a cuerpo, alcance 1 cuadro, bonificador +2.
+Martillo: cuerpo a cuerpo, alcance 1 cuadro, bonificador +2.
+Lanza: cuerpo a cuerpo, alcance 2 cuadros, bonificador +1.
+Daga: cuerpo a cuerpo, alcance 1 cuadro, bonificador +1.
+Arco: a distancia, rango típico 32 cuadros, rango máximo 64 cuadros,
+bonificador +2.
+Ballesta: a distancia, rango típico 32 cuadros, rango máximo 64 cuadros,
+bonificador +2.
+Bastón: cuerpo a cuerpo, alcance 1 cuadro, bonificador +1.
+
+RESTRICCIONES POR CLASE
+
+Espada: Espadachín, Ladrón.
+Hacha: Espadachín.
+Martillo: Espadachín, Acólito.
+Lanza: Espadachín, Arquero.
+Daga: todas las clases.
+Arco: Arquero, Ladrón.
+Ballesta: Arquero, Mercader.
+Bastón: Mago, Acólito.
+
+El bonificador del arma se suma a la tirada de ataque, no al daño.
+
+Para las armas a distancia se utiliza un rango típico y un rango
+máximo. Las capacidades indican su alcance o rango en su propia
+descripción.
+
+======================================================================
+13. OBJETOS Y EQUIPO
+======================================================================
+
+Los objetos proporcionan beneficios específicos. No añaden
+automáticamente bonificadores generales a las tiradas. Cada objeto
+indica su efecto, coste y forma de uso.
+
+INVENTARIO Y ESPACIOS
+
+Cada personaje dispone de 7 espacios de inventario. El Mercader
+dispone de 10 espacios.
+
+Cada objeto ocupa 1 espacio, incluso si está equipado pero no se
+está utilizando. Los objetos muy pequeños pueden agruparse en lotes
+de hasta 10 unidades por espacio. Las armas y armaduras equipadas
+siguen ocupando su espacio correspondiente.
+
+ARMADURAS
+
+Las armaduras aumentan los PV máximos del personaje mientras las
+lleva equipadas. Cada personaje puede llevar una sola armadura
+equipada a la vez.
+- Armadura ligera: +2 PV máximos. Precio: 40 monedas de oro.
+- Armadura media: +4 PV máximos. Precio: 80 monedas de oro.
+- Armadura pesada: +6 PV máximos. Precio: 120 monedas de oro.
+
+Al equipar o retirar una armadura, se ajustan los PV máximos. Los PV
+actuales no pueden superar el nuevo máximo.
+
+POCIONES Y CONSUMIBLES
+
+Las pociones y consumibles se gastan al utilizarlos. Su uso consume
+una acción menor, salvo que el objeto indique otra cosa.
+
+Poción pequeña — 10 monedas de oro.
+Recupera 3 PV. No puede superar los PV máximos.
+
+Poción mediana — 25 monedas de oro.
+Recupera 6 PV. No puede superar los PV máximos.
+
+Poción grande — 50 monedas de oro.
+Recupera 10 PV. No puede superar los PV máximos.
+
+Antídoto — 20 monedas de oro.
+Elimina el estado de envenenamiento que afecte al personaje.
+
+Tónico de vitalidad — 30 monedas de oro.
+Otorga 3 PV temporales durante 10 minutos. Los PV temporales se
+consumen antes que los PV normales y no se acumulan con otros PV
+temporales.
+
+Poción de rapidez — 35 monedas de oro.
+Durante el próximo turno del personaje, su movimiento aumenta en
+5 cuadros. No concede acciones adicionales ni modifica el coste de
+desplazarse por terreno difícil.
+
+Poción de concentración — 35 monedas de oro.
+Concede ventaja en el siguiente ataque que realice el personaje
+antes del final de su próximo turno. Se aplica mediante las reglas
+normales de ventaja y desventaja.
+
+Bomba de humo — 25 monedas de oro.
+Se lanza a una casilla visible situada a un máximo de 5 cuadros.
+Crea una nube que bloquea la línea de visión a través de ella hasta
+el comienzo del siguiente turno del usuario. No causa daño ni afecta
+la línea de visión dentro de la nube.
+
+
+OBJETOS ESPECIALES ADAPTADOS
+
+Los siguientes objetos utilizan efectos y reglas que ya existen en el
+sistema. Salvo que se indique otra cosa, las pociones y consumibles
+se utilizan con una acción menor y se consumen al usarlos.
+
+Poción de Celeridad.
+Al utilizarla, obtienes una acción principal adicional durante este
+turno y durante tu siguiente turno.
+
+Poción de Curación.
+Recuperas 2 PV. No puedes superar tus PV máximos.
+
+Poción de Furia.
+Tu siguiente ataque causa 1 PV adicional de daño.
+
+Poción de Precisión.
+Obtienes ventaja en tu siguiente tirada de ataque. Se aplican las
+reglas normales de ventaja y desventaja.
+
+Armadura del Guerrero Inmortal.
+Es una armadura pesada que proporciona +3 PV máximos adicionales,
+además de los +6 PV máximos propios de una armadura pesada. En total,
+aumenta tus PV máximos en 9 mientras la llevas equipada.
+
+Calibourne, Espada del Rey Perdido.
+Es una espada. Mientras la tengas equipada, obtienes ventaja en tus
+tiradas de ataque. Se aplican las reglas normales de ventaja y
+desventaja. Solo pueden equiparla las clases que pueden utilizar
+espadas: Espadachín y Ladrón.
+
+Corona Ígnea de Rubí.
+Mientras la lleves equipada, tus ataques con armas causan 1 PV
+adicional de daño.
+
+Hacha de Batalla Cristalina.
+Es un hacha que causa 1 PV adicional de daño. Solo puede utilizarla
+un Enano Espadachín, ya que el hacha está restringida a esa clase y
+el objeto está reservado a Enanos.
+
+Orbe de Luz Eterna.
+Mientras lo sostienes, puedes hacer que brille o apagarlo a voluntad.
+Cuando brilla, ilumina como una antorcha.
+
+Redoma de Lágrimas de Unicornio.
+Una vez por descanso largo, una criatura que beba su contenido o
+reciba su aplicación recupera 3 PV. No puede superar sus PV máximos.
+
+Redoma Rebosante.
+No se agota. Debe beberse directamente y quien la utiliza elige
+el licor que contiene.
+
+Tomo de Resistencia.
+Al leerlo, aumentas tus PV máximos en 1 de forma permanente.
+
+ARMAS Y PRECIOS
+
+Espada: 25 monedas de oro.
+Hacha: 30 monedas de oro.
+Martillo: 30 monedas de oro.
+Lanza: 20 monedas de oro.
+Daga: 10 monedas de oro.
+Arco: 35 monedas de oro.
+Ballesta: 40 monedas de oro.
+Bastón: 15 monedas de oro.
+
+Los bonificadores, alcances y restricciones por clase se encuentran
+en la sección 12. El bonificador del arma se suma a la tirada de
+ataque, no al daño.
+
+HERRERÍA: METALES DE REFINAMIENTO
+
+Cada intento de refinamiento requiere una unidad del metal
+correspondiente y 10 monedas de oro. El metal se consume tanto si
+el intento tiene éxito como si falla. Si el intento falla, el arma
+se destruye.
+
+- Hierro templado: se utiliza para refinar un arma de +1 a +2.
+  Precio: 10 monedas de oro. Es un metal común.
+- Acero lunar: se utiliza para refinar un arma de +2 a +3.
+  Precio: 30 monedas de oro. Es poco común.
+- Mithril: se utiliza para refinar un arma de +3 a +4.
+  Precio: 75 monedas de oro. Es raro.
+- Oricalco: se utiliza para refinar un arma de +4 a +5.
+  Precio: 200 monedas de oro. Es muy raro.
+- Adamantita: se utiliza para cada refinamiento desde +5 hasta +10.
+  Precio: 500 monedas de oro por unidad. Es extremadamente rara,
+  difícil de encontrar y muy cara.
+
+ORO
+
+La única moneda del sistema es el oro. Al crear el personaje, cada
+personaje comienza con 2d20 monedas de oro. El Mercader comienza
+con 3d20 monedas de oro. El Mercader compra un 20 % más barato y
+vende un 20 % más caro gracias a Negociar.
+
+======================================================================
+14. MAGIA
+======================================================================
+
+La magia no tiene un sistema independiente de hechizos. Las
+capacidades mágicas se expresan mediante rasgos.
+
+Mago:
+Magia arcana ofensiva, utiliza Sabiduría.
+
+Acólito:
+Magia sagrada y curativa, utiliza Presencia.
+
+El daño de los ataques puede ser físico, mágico o psíquico. Las armas
+causan daño físico por defecto. Los ataques de los monstruos utilizan
+los mismos tipos de daño que los ataques de los personajes y deben
+indicar en su perfil cualquier daño mágico o psíquico. Se resuelve
+mediante las mismas reglas de ataque que el resto de las clases. Algunos monstruos tienen resistencias o inmunidades a tipos
+de daño específicos, indicadas en su perfil.
+
+La curación se determina por el rasgo que la permite.
+
+======================================================================
+15. CLASES Y PROGRESIÓN DE RASGOS
+======================================================================
+
+REGLAS GENERALES DE LOS RASGOS
+
+Cada rasgo indica su efecto y, cuando corresponda, su alcance,
+duración, objetivo, acción necesaria y condición de uso.
+
+- Un rasgo pasivo está activo continuamente y no requiere acción.
+- Un rasgo que modifica un ataque forma parte de ese ataque y no
+  consume una acción adicional, salvo que indique otra cosa.
+- Un rasgo que se activa como reacción se utiliza cuando ocurre la
+  condición que lo dispara y no consume una acción del turno.
+- Un rasgo activo que no esté ligado a otra acción consume una
+  acción principal, salvo que su descripción indique otra cosa.
+- Si un rasgo permite realizar un ataque adicional, ese ataque se
+  resuelve según el procedimiento indicado por el propio rasgo.
+- - Los rasgos pasivos permanecen activos continuamente y no tienen
+  límite de usos, salvo que su descripción indique otra cosa.
+- Los límites y recuperaciones expresamente indicados en cada rasgo
+  prevalecen sobre estas reglas generales.
+- El descanso corto recupera los usos de los rasgos que indiquen esa
+  recuperación. El descanso largo también recupera los usos que
+  indiquen recuperación por descanso largo.
+
+La declaración de un rasgo depende de su efecto: los rasgos que
+modifican una tirada deben declararse en el momento indicado por
+su descripción; los que se activan después de conocer un resultado
+se declaran después de verlo. Los rasgos pasivos y las reacciones
+se aplican cuando corresponde.
+
+PROGRESIÓN
+
+Cada clase tiene su distribución de rasgos por nivel. Los aumentos
+de características y PV se aplican según la sección 5.
+
+------------------------------
+ESPADACHÍN
+------------------------------
+
+Especialidad: combate cuerpo a cuerpo y protección.
+PV: 10.
+Característica de ataque: Vigor.
+
+Nivel 1: Guardia protectora, Bash y Magnum Break.
+Nivel 2: aumento de características y PV, sin rasgo nuevo.
+Nivel 3: Provoke.
+Nivel 4: Endure.
+Nivel 5: aumento de características y PV, sin rasgo nuevo.
+
+GUARDIA PROTECTORA (SOPORTE, NIVEL 1) DAÑO FISICO
+Cuando un aliado adyacente va a recibir daño, puedes recibirlo en su
+lugar. Se activa como reacción antes de calcular resistencias,
+inmunidades y PV temporales. Después, esos cálculos se aplican al
+daño que recibes tú. Puedes utilizar este rasgo siempre que quieras.
+
+BASH (ATAQUE, NIVEL 1) DAÑO FISICO
+Realizas un ataque físico. Consume una acción. Si aciertas, infliges
+1 PV adicional de daño.
+
+MAGNUM BREAK (ATAQUE, NIVEL 1) DAÑO FISICO
+Realizas un ataque físico contra todos los enemigos que ocupen una
+casilla adyacente a la tuya, incluidas las diagonales. Cada enemigo
+alcanzado recibe el daño normal del ataque. Consume dos acciones.
+
+PROVOKE (NIVEL 3) DAÑO FISICO
+Provocas a un enemigo. Durante su siguiente turno, no puede utilizar
+sus acciones para moverse. Puede emplearlas en otras acciones
+permitidas, como desengancharse o adoptar o renovar su posición
+defensiva. El próximo ataque que reciba de cualquier personaje le
+inflige 1 PV adicional. Activarlo consume una acción.
+
+ENDURE (NIVEL 4) DAÑO FISICO
+Obtienes 5 PV temporales durante 10 minutos. Estos PV se consumen
+antes que tus PV normales y no se acumulan con otros PV temporales.
+Puedes utilizar este rasgo una vez por descanso corto.
+
+------------------------------
+MAGO
+------------------------------
+
+Especialidad: magia arcana y daño mágico.
+PV: 6.
+Característica de ataque: Sabiduría.
+el arma que puede ocupar se suma al bonificador de ataque de su tirada de ataque magico, por sabiduria.
+
+Nivel 1: Fire Bolt, Cold Bolt y Lightning Bolt.
+Nivel 2: Fire Wall.
+Nivel 3: aumento de características y PV, sin rasgo nuevo.
+Nivel 4: Sight.
+Nivel 5: aumento de características y PV, sin rasgo nuevo.
+
+FIRE BOLT (ATAQUE, NIVEL 1, CONJURO ARCANO)
+Realizas un ataque mágico de fuego a un objetivo dentro de 24 cuadros.
+Consume una acción. Si aciertas, el objetivo queda afectado por
+quemaduras y pierde 1 PV adicional al comienzo de su siguiente turno.
+
+COLD BOLT (ATAQUE, NIVEL 1, CONJURO ARCANO)
+Realizas un ataque mágico de hielo a un objetivo dentro de 24 cuadros.
+Consume una acción. Si aciertas, congelas al enemigo hasta el
+comienzo de su siguiente turno. Mientras esté congelado, no puede
+moverse. Los personajes pueden alejarse de él sin gastar una acción
+para desengancharse ni recibir daño de reacción de su parte.
+
+LIGHTNING BOLT (ATAQUE, NIVEL 1, CONJURO ARCANO)
+Realizas un ataque mágico eléctrico a un objetivo dentro de 24 cuadros.
+Consume una acción. Si aciertas, reduces a la mitad el movimiento
+del monstruo, redondeando hacia abajo, durante su siguiente turno.
+
+FIRE WALL (SOPORTE, NIVEL 2, CONJURO ARCANO)
+Creas una barrera de fuego de hasta 4 cuadros de largo, situada a un
+máximo de 6 cuadros de ti. La barrera debe colocarse en línea recta
+y puede proyectarse en cualquier dirección, siempre que al menos
+un vértice o un segmento de la barrera toque una casilla ocupada por
+el Mago. Una criatura recibe 2 PV de daño cuando toca o atraviesa
+la barrera. Además, si al comienzo de su turno ocupa una casilla de
+la barrera, recibe 2 PV de daño ese turno. Este daño se repite en
+cada turno que comience sobre la barrera. La barrera dura 10 minutos
+y puedes quitarla cuando quieras.
+Puedes utilizar este rasgo una vez por descanso corto.
+
+SIGHT (NIVEL 4, CONJURO ARCANO)
+Consume una acción para revelar a todos los enemigos que se
+encuentren dentro de un área cuadrada de 3 por 3 cuadros, con el
+Mago en el cuadro central. Los enemigos revelados se vuelven
+visibles para todos los personajes. El área de detección se desplaza
+junto con el Mago. El efecto dura una ronda.
+Como mejora, puedes gastar tus dos acciones para ampliar la
+detección a un área cuadrada de 5 por 5 cuadros, con el Mago en
+el cuadro central.
+
+------------------------------
+ARQUERO
+------------------------------
+
+Especialidad: ataques a distancia y eliminación de objetivos.
+PV: 6.
+Característica de ataque: Vigor.
+
+Nivel 1: Vulture's Eye y Double Strafe.
+Nivel 2: Arrow Shower.
+Nivel 3: aumento de características y PV, sin rasgo nuevo.
+Nivel 4: Owl's Eye.
+Nivel 5: aumento de características y PV, sin rasgo nuevo.
+
+VULTURE'S EYE (SOPORTE, NIVEL 1, PASIVO)
+Aumenta en un 50 %, redondeando hacia arriba, el rango típico y el
+rango máximo de tus ataques con arco.
+
+Rango del arco       Normal       Con Vulture's Eye
+Típico                32 cuadros   48 cuadros
+Máximo                64 cuadros   96 cuadros
+
+El rasgo es permanente y no tiene límite de usos.
+
+DOUBLE STRAFE (ATAQUE, NIVEL 1) DAÑO FISICO
+Después de ver el resultado de tu tirada de ataque con arco, puedes
+sumar +2 al resultado. Debes declararlo después de conocer la tirada
+y antes de resolver el impacto o la respuesta del monstruo. Gasta
+una acción.
+
+ARROW SHOWER (ATAQUE, NIVEL 2) DAÑO FISICO
+Realizas un ataque con arco que afecta un área de 3 por 3 cuadros.
+El centro del área puede situarse a un máximo de 10 cuadros de
+distancia, medida desde el Arquero. Afecta a todas las criaturas dentro del área,
+incluidos aliados. Se utiliza una sola tirada para todas las
+criaturas afectadas. Consume dos acciones.
+
+OWL'S EYE (NIVEL 4) DAÑO FISICO
+Realizas un único disparo con ventaja contra un objetivo que puedas
+ver, sin importar la distancia. Ignora la distancia, pero no los
+obstáculos, la cobertura ni la necesidad de línea de visión. Consume
+dos acciones.
+
+------------------------------
+MERCADER
+------------------------------
+
+Especialidad: comercio, negociación y recursos.
+PV: 8.
+Característica de ataque: según el arma utilizada.
+
+Nivel 1: Mammonite, Cart Revolution y Herrería.
+Nivel 2: Item Appraisal.
+Nivel 3: aumento de características y PV, sin rasgo nuevo.
+Nivel 4: Negociar.
+Nivel 5: aumento de características y PV, sin rasgo nuevo.
+
+MAMMONITE (ATAQUE, NIVEL 1) DAÑO FISICO
+Realizas un ataque cuerpo a cuerpo y puedes gastar monedas para
+aumentar su daño. Cada moneda gastada añade 1 PV de daño, hasta un
+máximo de 3 PV adicionales. El gasto de monedas se produce al
+utilizarlo. El efecto se aplica a ese ataque.
+
+CART REVOLUTION (ATAQUE, NIVEL 1) DAÑO FISICO
+Golpeas a todos los enemigos que se encuentren en casillas
+adyacentes a ti, incluidas las diagonales. Cada enemigo alcanzado
+recibe 1 PV adicional de daño. Se utiliza la misma tirada para todos
+los monstruos afectados.
+
+HERRERÍA (SOPORTE, NIVEL 1)
+Puedes refinar armas en una forja utilizando metales y pagando
+10 monedas de oro por cada intento. Cada refinamiento aumenta en
++1 el bonificador de ataque del arma. Las probabilidades de éxito
+indicadas para cada paso son:
+- De +1 a +2: 50 %.
+- De +2 a +3: 25 %.
+- De +3 a +4: 5 %.
+- De +4 a +5: 1 %.
+- Desde +5 en adelante, cada refinamiento tiene un 1 % de
+  probabilidad de éxito, hasta un máximo de +10.
+Cada intento consume el metal correspondiente y 10 monedas de oro.
+Cualquier resultado distinto al porcentaje de éxito indicado es un
+fallo y destruye el arma. Los metales y sus precios se detallan en
+la sección 13.
+
+ITEM APPRAISAL (NIVEL 2)
+Puedes identificar objetos desconocidos. No puedes utilizar este
+rasgo durante un combate. Cada uso cuesta 5 monedas de oro.
+Se recupera una vez por descanso corto.
+
+NEGOCIAR (NIVEL 4)
+Compras objetos un 20 % más baratos y vendes objetos un 20 % más
+caros. Es un beneficio permanente y no tiene límite de usos.
+
+------------------------------
+LADRÓN
+------------------------------
+
+Especialidad: sigilo, infiltración y acciones discretas.
+PV: 8.
+Característica de ataque: Vigor.
+
+Nivel 1: Detoxify y Double Attack.
+Nivel 2: Improve Dodge.
+Nivel 3: aumento de características y PV, sin rasgo nuevo.
+Nivel 4: Back Slide.
+Nivel 5: aumento de características y PV, sin rasgo nuevo.
+
+DETOXIFY (SOPORTE, NIVEL 1)
+Eliminas el envenenamiento que te afecte. Consume una acción.
+
+DOUBLE ATTACK (ATAQUE, NIVEL 1) DAÑO FISICO
+Cuando atacas con dagas a un monstruo que está enganchado con otro
+personaje, realizas un segundo ataque rápido y automático. Ambos
+ataques se resuelven con la misma tirada y se consideran un único
+impacto. Duplica el daño que corresponda al resultado de la tirada,
+incluidos los bonificadores de daño aplicables. Si falla, provoca
+una sola respuesta del monstruo, igual que cualquier otro ataque.
+
+IMPROVE DODGE (NIVEL 2, PASIVO) DAÑO FISICO
+Cuando una tirada de Riesgo depende de tus reflejos, reduces su valor
+en 1. El Riesgo puede reducirse hasta 0. Es permanente y no tiene
+límite de usos.
+
+BACK SLIDE (NIVEL 4)
+Puedes elegir una de estas dos opciones cuando activas el rasgo:
+1. Desengancharte gratuitamente.
+2. Realizar una acción de movimiento gratuita.
+Solo puedes elegir una opción. Se recupera una vez por descanso
+corto.
+
+------------------------------
+ACÓLITO
+------------------------------
+
+Especialidad: magia sagrada, curación y protección.
+PV: 6.
+Característica mágica: Presencia.
+el arma que puedes ocupar se suma al bonificador del lanzamiento de conjuro, por presencia.
+
+Nivel 1: Heal y Blessing.
+Nivel 2: Increase AGI.
+Nivel 3: aumento de características y PV, sin rasgo nuevo.
+Nivel 4: Teleport.
+Nivel 5: aumento de características y PV, sin rasgo nuevo.
+
+HEAL (SOPORTE, NIVEL 1, CONJURO SAGRADO)
+Tienes 10 PV para repartir entre los personajes que puedas alcanzar
+y ver. Puedes distribuirlos como quieras, desde 1 PV hasta los 10 PV
+en un solo objetivo. Ningún personaje puede superar sus PV máximos.
+El alcance máximo es de 6 cuadros. Los puntos de curación se
+recuperan tras un descanso corto.
+
+BLESSING (SOPORTE, NIVEL 1, CONJURO SAGRADO)
+Aumentas en +1 las tres características de un personaje situado
+a un máximo de 6 cuadros. Dura 10 minutos. Se recupera tras un
+descanso largo.
+
+INCREASE AGI (NIVEL 2, CONJURO SAGRADO)
+Concedes a un compañero o a ti mismo una acción adicional durante
+su próximo turno. Puede utilizarse para atacar o moverse. Activarlo
+consume una acción menor. Se recupera tras un descanso corto.
+
+TELEPORT (NIVEL 4, CONJURO SAGRADO)
+Te teletransportas a un punto vacío que puedas ver, situado a un
+máximo de 6 cuadros. No provoca daño de reacción y no requiere
+desengancharse. Puedes utilizarlo tres veces; después necesitas
+un descanso largo para recuperarlo.
+
+======================================================================
+16. LINAJES Y RASGOS
+======================================================================
+
+Cada personaje elige un linaje y recibe su rasgo correspondiente.
+El rasgo de linaje cuenta dentro del máximo general de cinco rasgos
+del personaje. Las excepciones indicadas en la progresión de cada
+clase prevalecen sobre este máximo general: el Mago, el Espadachín
+y el Mercader pueden tener cinco rasgos de clase además de su rasgo
+de linaje.
+El linaje también determina la Iniciativa del personaje.
+
+Linaje             Iniciativa    Característica
+Humanos            3             +1 a elección
+Elfos              4             +1 Sabiduría
+Enanos             2             +1 Vigor
+Elemantis           2             +1 Sabiduría
+Felidios       5             +1 Vigor
+Anuros       3             +1 Vigor
+Ursaros        2             +1 Vigor
+
+HUMANOS — ADAPTABILIDAD
+Una vez por descanso largo, puedes repetir una tirada de Riesgo
+fallida. Debes conservar el segundo resultado.
+
+ELFOS — MAESTRÍA CON EL ARCO
+Obtienes +1 al ataque cuando utilizas un arco. El beneficio es
+permanente y no tiene límite de usos.
+
+ENANOS — CONSTITUCIÓN PÉTREA
+Una vez por descanso corto, reduces en 2 puntos el daño recibido.
+
+ELEMANTIS — NATURALEZA ELEMENTAL
+Eres un autómata elemental animado por la energía combinada de los cuatro
+elementos: tierra, agua, aire y fuego. Esa energía mantiene tu cuerpo
+activo y te da vida. Puedes manifestar pequeñas expresiones de la
+energía elemental, como producir una llama pequeña, enfriar una
+superficie o mover una pequeña cantidad de agua. Además, obtienes
++1 a las tiradas de ataque con rasgos de conjuro arcano. Las
+manifestaciones menores no tienen una duración ni un límite de uso
+especificados. El +1 es permanente.
+
+HOMBRES GATO — REFLEJOS FELINOS
+Puedes evitar el daño de un ataque una vez por descanso largo.
+Además, tu movimiento aumenta permanentemente en 2 cuadros.
+
+HOMBRES RANA — ADAPTACIÓN ANFIBIA
+Puedes respirar bajo el agua y desplazarte nadando con facilidad.
+Puedes escalar paredes y techos. Estas superficies cuentan como
+terreno difícil para ti, por lo que cada cuadro recorrido cuesta el
+doble de movimiento. No necesitas realizar pruebas para escalar.
+No tienes Riesgo por ahogamiento y tienes ventaja en las tiradas
+para nadar o saltar. Estas capacidades son permanentes.
+
+HOMBRES OSO — FUERZA BRUTAL
+Infliges siempre 1 PV de daño físico adicional en combate cuerpo a
+cuerpo. Tus garras son armas naturales con bonificador +1. Ambos
+beneficios son permanentes.
+
+======================================================================
+======================================================================
+17. HOJA DE PERSONAJE
+======================================================================
+
+La ficha debe incluir:
+
+- Nombre del personaje.
+- Recuerdos restantes (comienza con 4).
+- Experiencia acumulada hacia el siguiente nivel.
+- Linaje.
+- Clase.
+- Nivel (1 a 5).
+- Vigor.
+- Sabiduría.
+- Presencia.
+- PV actuales y máximos.
+- Rasgo de linaje.
+- Los rasgos de clase correspondientes a su clase, según su progresión. El Mago, el Espadachín y el Mercader tienen cinco rasgos de clase.
+- Arma equipada.
+- Bonificador del arma.
+- Objetos y armaduras.
+
+======================================================================
+18. REFERENCIA RÁPIDA DE CLASES
+======================================================================
+
+Espadachín: 10 PV iniciales. Vigor +3, Sabiduría +1, Presencia +2.
+Mago: 6 PV iniciales. Vigor +1, Sabiduría +3, Presencia +2.
+Arquero: 6 PV iniciales. Vigor +3, Sabiduría +2, Presencia +1.
+Mercader: 8 PV iniciales. Vigor +1, Sabiduría +2, Presencia +3.
+Ladrón: 8 PV iniciales. Vigor +3, Sabiduría +2, Presencia +1.
+Acólito: 6 PV iniciales. Vigor +1, Sabiduría +2, Presencia +3.
+
+======================================================================
+19. REFERENCIA RÁPIDA DE LINAJES
+======================================================================
+
+Humanos: Adaptabilidad. +1 a una característica a elección. Pueden
+repetir una tirada de Riesgo fallida una vez por descanso largo.
+Iniciativa 3.
+Elfos: Maestría con el arco. +1 Sabiduría. +1 al ataque con arco.
+Iniciativa 4.
+Enanos: Constitución pétrea. +1 Vigor. Reducen en 2 el daño recibido
+una vez por descanso corto. Iniciativa 2.
+Elemantis: Autómatas elementales animados por la energía combinada de tierra,
+agua, aire y fuego. Naturaleza elemental. +1 Sabiduría. Manifestaciones
+elementales menores y +1 a las tiradas de ataque con rasgos de
+conjuro arcano. Iniciativa 2.
+Felidios: Reflejos felinos. +1 Vigor. Evitan el daño de un ataque
+una vez por descanso largo y se mueven 2 cuadros adicionales.
+Iniciativa 5.
+Anuros: Adaptación anfibia. +1 Vigor. Respiran bajo el agua,
+escalan paredes y techos como terreno difícil sin realizar pruebas,
+no tienen Riesgo por ahogamiento y tienen ventaja al nadar o saltar.
+Iniciativa 3.
+Ursaros: Fuerza brutal. +1 Vigor. Infligen 1 PV de daño físico
+adicional en combate cuerpo a cuerpo y sus garras son armas
+naturales +1. Iniciativa 2.
+
+======================================================================
+20. PUNTOS PENDIENTES DE REVISIÓN
+======================================================================
+
+
+======================================================================
+21. RESUMEN DE REGLAS
+======================================================================
+
+
+
+======================================================================
+22. PERSONAJES DE EJEMPLO
+======================================================================
+
+
+
+======================================================================
+23. CONSIDERACIONES PENDIENTES DE RESOLUCIÓN
+======================================================================
+
+
