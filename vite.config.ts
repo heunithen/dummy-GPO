@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 
-// GitHub Pages project site: https://heunithen.github.io/dummy-sheet/
+// GitHub Pages project site: https://heunithen.github.io/dummy-GPO/
 export default defineConfig({
-  base: '/dummy-sheet/',
+  base: '/dummy-GPO/',
   plugins: [svelte()],
   assetsInclude: ['**/*.WEBP', '**/*.webp'],
 })
