@@ -5,8 +5,39 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gaia Prison · Dummy GPO</title>
+    <style>
+      #startup-status {
+        position: fixed; inset: 0; z-index: 99999; display: grid; place-content: center;
+        padding: 24px; background: #111216; color: #ece9e1; font: 16px system-ui, sans-serif;
+        text-align: center; overflow-wrap: anywhere;
+      }
+      #startup-status small { display: block; max-width: 560px; margin-top: 12px; color: #cba45d; }
+    </style>
+    <script>
+      (() => {
+        const showError = (message) => {
+          const box = document.getElementById('startup-status');
+          if (!box) return;
+          box.textContent = 'Gaia Prison no pudo iniciarse.';
+          const detail = document.createElement('small');
+          detail.textContent = String(message || 'Error de carga sin detalles');
+          box.appendChild(detail);
+        };
+        window.addEventListener('error', (event) => {
+          if (event.target && event.target !== window) {
+            showError('No se pudo cargar: ' + (event.target.src || event.target.href || 'un recurso'));
+          } else {
+            showError(event.message);
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', (event) => {
+          showError(event.reason && (event.reason.stack || event.reason.message) || event.reason);
+        });
+      })();
+    </script>
   </head>
   <body>
+    <div id="startup-status">Iniciando Gaia Prison…</div>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
