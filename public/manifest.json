@@ -1,0 +1,16 @@
+{
+  "name": "DummySheet MIMPROV",
+  "version": "1.3.87",
+  "manifest_version": 1,
+  "icon": "https://heunithen.github.io/dummy-sheet/icon.svg",
+  "author": "Christian Muñoz",
+  "description": "Ficha MIMPROV: crea personajes, gestiona fichas y realiza tiradas con Dice+ en Owlbear Rodeo.",
+  "homepage_url": "https://github.com/heunithen/dummy-sheet",
+  "action": {
+    "title": "DummySheet MIMPROV",
+    "icon": "https://heunithen.github.io/dummy-sheet/icon.svg",
+    "popover": "https://heunithen.github.io/dummy-sheet/?v=1.3.87",
+    "height": 1200,
+    "width": 1200
+  }
+}
