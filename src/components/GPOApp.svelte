@@ -127,8 +127,8 @@
     persist();
   }
   function togglePurchase(item: Item) {
-    const exists = character.purchases.some((purchase: Item) => purchase.name === item.name);
-    if (exists) character.purchases = character.purchases.filter((purchase: Item) => purchase.name !== item.name);
+    const exists = character.purchases.some((purchase) => purchase.name === item.name);
+    if (exists) character.purchases = character.purchases.filter((purchase) => purchase.name !== item.name);
     else {
       if (remainingGold < item.cost || slotsUsed >= maxSlots) return;
       if (item.kind === 'armor' && armor) return;
@@ -272,9 +272,9 @@
             <div class="shop-list">
               {#each SHOP as item}
                 <article class="shop-item"><div><strong>{item.name}</strong><small>{item.description}</small><span>{item.cost} oro</span></div>
-                  <button type="button" class:added={character.purchases.some((purchase: Item) => purchase.name === item.name)}
-                    disabled={(!character.purchases.some((purchase: Item) => purchase.name === item.name) && (remainingGold < item.cost || slotsUsed >= maxSlots || (item.kind === 'armor' && !!armor)))}
-                    on:click={() => togglePurchase(item)}>{character.purchases.some((purchase: Item) => purchase.name === item.name) ? 'Quitar' : 'Comprar'}</button>
+                  <button type="button" class:added={character.purchases.some((purchase) => purchase.name === item.name)}
+                    disabled={(!character.purchases.some((purchase) => purchase.name === item.name) && (remainingGold < item.cost || slotsUsed >= maxSlots || (item.kind === 'armor' && !!armor)))}
+                    on:click={() => togglePurchase(item)}>{character.purchases.some((purchase) => purchase.name === item.name) ? 'Quitar' : 'Comprar'}</button>
                 </article>
               {/each}
             </div>
@@ -293,7 +293,7 @@
             <p>Vigor +{finalStats.Vigor} · Sabiduría +{finalStats.Sabiduría} · Presencia +{finalStats.Presencia}</p>
             <p>Arma: {character.weapon} · Ataque calculado: +{attackBonus}</p>
             <p>Rasgo de linaje: {lineageInfo?.trait}</p>
-            <p>Rasgos de clase: {classInfo?.traits.map((trait: string[]) => trait[0]).join(' · ')}</p>
+            <p>Rasgos de clase: {classInfo?.traits.map((trait) => trait[0]).join(' · ')}</p>
             <p>Equipo: {character.purchases.map((item: Item) => item.name).join(' · ') || 'Solo arma'}</p>
           </div>
         </section>
