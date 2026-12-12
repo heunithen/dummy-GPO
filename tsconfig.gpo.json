@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/main.ts",
+    "src/App.svelte",
+    "src/components/GPOApp.svelte",
+    "src/components/SceneClockControls.svelte",
+    "src/modules/scene-clocks.ts",
+    "src/services/OBRHelper.ts",
+    "src/stores.ts",
+    "src/types/**/*.ts",
+    "src/vite-env.d.ts"
+  ]
+}
